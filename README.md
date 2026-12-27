@@ -16,3 +16,14 @@ gradle assembleDebug
 For a signed build use gradle assembleRelease then run ./sign.sh in a separate environment with the base64 PKCS12 and its password supplied by mise. Keep the signing environment out of Gradle and version control. Reuse the same signing identity for updates.
 
 The engine is AOT compiled before DEX conversion. Android uses opaque random event IDs and the Java 8 access path in Clojure's Reflector. The upstream Jinteki license ships in assets. Clojure is EPL 1.0, see https://clojure.org/community/license. Reflector.java with the Android compatibility change is included in the APK.
+
+## Emulator checks
+
+On a disposable emulator with airplane mode enabled, install the debug build and start the isolated test activity.
+
+```sh
+adb -e shell am start -n fr.gyatt.heimdall.offline/fr.gyatt.heimdall.Smoke
+adb -e logcat -s Heimdall
+```
+
+This runs both seats against all seven Corp lists, replays the saved actions and checks turn and winner. Cases 0 and 7 continue to the end of the game. It does not touch the live SQLite database.
