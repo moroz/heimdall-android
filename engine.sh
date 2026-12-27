@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 R=${NETRUNNER_ROOT:-"$HOME/working/netrunner/netrunner-jinteki"}
 out="$PWD/build/runtime"
+if [[ -d "$out/classes" ]]; then mv "$out/classes" "$out/classes-old-$$"; fi
 mkdir -p "$out"/{src,assets,classes}
 cp "$R/practice/input.json" "$out/assets/"
 cp "$R/src/main/resources/inventory.tsv" "$out/assets/"
