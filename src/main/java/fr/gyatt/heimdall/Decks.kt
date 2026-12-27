@@ -14,7 +14,12 @@ data class Entry(val fields:List<String>){
     val type=fields[3]
     val cost=fields[4]
     val influence=fields[5].toInt()
-    val set=if(fields[7]=="core")"Core" else "Creation and Control"
+    val set=when(fields[7]){
+        "core"->"Core"
+        "cac"->"Creation and Control"
+        else->fields[15]
+    }
+    val genesis=code.startsWith("02")
     val side=fields[8]
     val keywords=fields[9]
     val points=fields[10].toInt()
@@ -65,7 +70,7 @@ object Decks {
     val titles=mutableMapOf<String,String>()
     const val custom=10000
     private lateinit var db:SQLiteDatabase
-    fun load(app:Application){
+    fun load(app:Application,library:String="library.db"){
         if(runners.isNotEmpty())return
         val lists=JSONObject(app.assets.open("input.json").bufferedReader().use{it.readText()})
         app.assets.open("inventory.tsv").bufferedReader().useLines{lines->lines.drop(1).forEach{
@@ -82,12 +87,15 @@ object Decks {
             }
         }
         // Keep old revisions addressable by the integer keys stored in match histories.
-        db=app.openOrCreateDatabase("library.db",0,null)
+        db=app.openOrCreateDatabase(library,0,null)
         db.execSQL("CREATE TABLE IF NOT EXISTS decks(side TEXT,id INTEGER,data TEXT,hidden INTEGER DEFAULT 0,PRIMARY KEY(side,id))")
         db.execSQL("CREATE TABLE IF NOT EXISTS drafts(id INTEGER PRIMARY KEY,data TEXT)")
         app.filesDir.listFiles()?.filter{it.extension=="deck"}?.forEach{
-            val d=JSONObject(it.readText())
-            db.execSQL("INSERT OR IGNORE INTO decks(side,id,data) VALUES(?,?,?)",arrayOf(d.txt("side"),d.getInt("key"),d.toString()))
+            val d=runCatching{JSONObject(it.readText()).also{deck->
+                require(deck.getInt("key")>=custom && deck.txt("side") in listOf("runner","corp"))
+                require(deck.txt("identity") in pool && deck.quantities().keys.all(pool::containsKey))
+            }}.getOrElse{android.util.Log.w("Heimdall","Skipped unreadable legacy deck");return@forEach}
+            db.execSQL("INSERT OR IGNORE INTO decks(side,id,data) VALUES(?,?,?)",arrayOf<Any>(d.txt("side"),d.getInt("key"),d.toString()))
         }
         db.rawQuery("SELECT data FROM decks WHERE hidden=0 ORDER BY id",null).use{cur->
             while(cur.moveToNext())JSONObject(cur.getString(0)).also{side(it).add(it)}
@@ -121,12 +129,12 @@ object Decks {
         readDrafts()
     }
     fun discard(d:JSONObject){
-        db.execSQL("DELETE FROM drafts WHERE id=?",arrayOf(d.optLong("draft")))
+        db.execSQL("DELETE FROM drafts WHERE id=?",arrayOf<Any>(d.optLong("draft")))
         readDrafts()
     }
     fun remove(d:JSONObject){
         require(d.getInt("key")>=custom)
-        db.execSQL("UPDATE decks SET hidden=1 WHERE side=? AND id=?",arrayOf(d.txt("side"),d.getInt("key")))
+        db.execSQL("UPDATE decks SET hidden=1 WHERE side=? AND id=?",arrayOf<Any>(d.txt("side"),d.getInt("key")))
         side(d).remove(d)
     }
     suspend fun add(app:Application,text:String,replace:Int=-1,draft:Long=0):JSONObject {
@@ -146,9 +154,9 @@ object Decks {
         try{
             val id=db.rawQuery("SELECT coalesce(max(id),9999)+1 FROM decks WHERE side=?",arrayOf(side)).use{it.moveToFirst();it.getInt(0)}
             d.put("key",id)
-            db.execSQL("INSERT INTO decks(side,id,data) VALUES(?,?,?)",arrayOf(side,id,d.toString()))
-            if(old!=null)db.execSQL("UPDATE decks SET hidden=1 WHERE side=? AND id=?",arrayOf(side,replace))
-            if(draft>0)db.execSQL("DELETE FROM drafts WHERE id=?",arrayOf(draft))
+            db.execSQL("INSERT INTO decks(side,id,data) VALUES(?,?,?)",arrayOf<Any>(side,id,d.toString()))
+            if(old!=null)db.execSQL("UPDATE decks SET hidden=1 WHERE side=? AND id=?",arrayOf<Any>(side,replace))
+            if(draft>0)db.execSQL("DELETE FROM drafts WHERE id=?",arrayOf<Any>(draft))
             db.setTransactionSuccessful()
         } finally {db.endTransaction()}
         if(old!=null)list.remove(old)

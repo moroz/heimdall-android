@@ -23,19 +23,29 @@ fun JSONObject.lines(k:String):List<String>{
     val a=optJSONArray(k)?:return emptyList()
     return List(a.length()){a.getString(it)}
 }
-data class Save(val id:Long,val runner:Int,val corp:Int,val asCorp:Boolean,val seed:Int,val moves:JSONArray,val turn:Int,val winner:String)
-class Archive(app:Application):SQLiteOpenHelper(app,"tables.db",null,1){
+data class Save(val id:Long,val runner:Int,val corp:Int,val asCorp:Boolean,val seed:Int,val moves:JSONArray,val turn:Int,val winner:String,val rules:Int=1)
+class Archive(private val app:Application,name:String="tables.db"):SQLiteOpenHelper(app,name,null,2){
     override fun onCreate(db:SQLiteDatabase){
-        db.execSQL("CREATE TABLE matches(id INTEGER PRIMARY KEY, runner INTEGER, corp INTEGER, seat INTEGER, seed INTEGER, moves TEXT, turn INTEGER, winner TEXT, updated INTEGER)")
+        db.execSQL("CREATE TABLE matches(id INTEGER PRIMARY KEY, runner INTEGER, corp INTEGER, seat INTEGER, seed INTEGER, moves TEXT, turn INTEGER, winner TEXT, updated INTEGER,rules INTEGER NOT NULL DEFAULT 1)")
     }
-    override fun onUpgrade(db:SQLiteDatabase,old:Int,new:Int)=Unit
+    override fun onUpgrade(db:SQLiteDatabase,old:Int,new:Int){
+        db.execSQL("ALTER TABLE matches ADD COLUMN rules INTEGER NOT NULL DEFAULT 1")
+        // Before v0.3, NEXT Design was only available via a .deck import.
+        app.filesDir.listFiles()?.forEach { file ->
+            val id=Regex("corp([0-9]+)[.]deck").matchEntire(file.name)?.groupValues?.get(1)
+            // Both 0.2 and 0.3 can reference this same imported deck.
+            // Neither wrote a version. Never silently guess for these matches.
+            if(id!=null && runCatching{JSONObject(file.readText()).txt("identity")=="03003"}.getOrDefault(false))
+                db.execSQL("UPDATE matches SET rules=-1 WHERE corp=?",arrayOf(id))
+        }
+    }
     fun list()=readableDatabase.rawQuery("SELECT * FROM matches ORDER BY updated DESC",null).use { c ->
-        buildList { while(c.moveToNext()) add(Save(c.getLong(0),c.getInt(1),c.getInt(2),c.getInt(3)==1,c.getInt(4),JSONArray(c.getString(5)),c.getInt(6),c.getString(7))) }
+        buildList { while(c.moveToNext()) add(Save(c.getLong(0),c.getInt(1),c.getInt(2),c.getInt(3)==1,c.getInt(4),JSONArray(c.getString(5)),c.getInt(6),c.getString(7),c.getInt(9))) }
     }
     fun write(s:Save, v:JSONObject):Save {
         val record=s.copy(turn=v.optInt("turn"),winner=v.txt("winner"))
         val data=ContentValues().apply {
-            put("runner",s.runner); put("corp",s.corp); put("seat",s.asCorp)
+            put("rules",s.rules); put("runner",s.runner); put("corp",s.corp); put("seat",s.asCorp)
             put("seed",s.seed); put("moves",s.moves.toString()); put("turn",record.turn)
             put("winner",record.winner); put("updated",System.currentTimeMillis())
         }
@@ -59,7 +69,10 @@ object Rules {
         Clojure.`var`("clojure.core","require").invoke(Clojure.read("arena"))
         ready=true
     }
-    fun start(s:Save)=JSONObject(begin.invoke(s.asCorp,Decks.arg(true,s.runner),Decks.arg(false,s.corp),s.seed) as String)
+    fun start(s:Save):JSONObject{
+        require(s.rules in 0..1){"Choose NEXT setup before restoring."}
+        return JSONObject(begin.invoke(s.asCorp,Decks.arg(true,s.runner),Decks.arg(false,s.corp),s.seed,s.rules==0) as String)
+    }
     fun act(id:Int)=JSONObject(act.invoke(id) as String)
     fun restore(s:Save):JSONObject {
         var view=start(s)

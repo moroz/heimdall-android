@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <application android:icon="@drawable/heimdall" android:theme="@android:style/Theme.Material.NoActionBar" android:label="Heimdall" android:allowBackup="false" android:largeHeap="true">
+    <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar" android:label="Heimdall" android:allowBackup="false" android:largeHeap="true">
         <activity android:name="fr.gyatt.heimdall.Table" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

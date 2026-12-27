@@ -52,7 +52,7 @@ private fun readImage(input:InputStream):ByteArray {
 class Prints(private val app:Application):AndroidViewModel(app){
     private fun ids(deck:JSONObject)=deck.obj("cards").keys().asSequence().toSet()+deck.getString("identity")
     fun pair(r:Int,c:Int)=(ids(Decks.runners[r])+ids(Decks.corps[c])).sorted()
-    val codes get()=(Decks.runners+Decks.corps).flatMap(::ids).distinct().sorted()
+    val codes get()=Decks.pool.keys.sorted()
     private var present by mutableStateOf(codes.filter{scan(app,it).isFile}.toSet())
     val saved get()=present.size
     fun count(list:List<String>)=list.count{it in present}
@@ -179,7 +179,7 @@ class Prints(private val app:Application):AndroidViewModel(app){
     if(p.status.isNotEmpty())Label(p.status,gold)
     if(p.running)Tile("Pause download"){p.stop()} else{
         Label("${Decks.name(Decks.runners[r])} + ${Decks.name(Decks.corps[c])}",Color.White,15,true)
-        if(p.saved<p.codes.size)Tile("All decks · ${p.codes.size-p.saved} left",Modifier.fillMaxWidth(),true){p.download(p.codes)}
+        if(p.saved<p.codes.size)Tile("All cards · ${p.codes.size-p.saved} left",Modifier.fillMaxWidth(),true){p.download(p.codes)}
         if(have<pair.size)Tile("These decks · ${pair.size-have} left",Modifier.fillMaxWidth()){p.download(pair)}
         else Label("Both decks ready offline",mint)
         Tile("Import ZIP",Modifier.fillMaxWidth()){launch.launch(arrayOf("application/zip","application/x-zip-compressed"))}

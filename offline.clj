@@ -18,14 +18,18 @@
       (cond-> (assoc view :asCorp (:solo room) :version (:version room))
         bot (assoc :actions [{:id -1 :text "Next" :group "step"}])))))
 
-(defn begin [as-corp runner corp seed]
-  (let [room (open-game as-corp runner corp seed)
+;; The engine owns one active room. Bind its setup version for each move.
+(def ^:dynamic *legacy-setup* false)
+(defn begin [as-corp runner corp seed legacy]
+  (binding [*legacy-setup* legacy]
+  (let [room (assoc (open-game as-corp runner corp seed) :legacy legacy)
         result (project room)]
     (reset! table room)
-    result))
+    result)))
 
 (defn act [index]
-  (let [room @table s (:s room) snapshot @s]
+  (binding [*legacy-setup* (:legacy @table)]
+    (let [room @table s (:s room) snapshot @s]
     (try
       (let [next (if (:solo room)
                    (pair-move room (if (= :runner (:priority room))
@@ -37,7 +41,7 @@
             result (project next)]
         (reset! table next)
         result)
-      (catch Throwable t (reset! s snapshot) (throw t)))))
+      (catch Throwable t (reset! s snapshot) (throw t))))))
 
 ;; The upstream v1 node ID probes network interfaces on first use. These are
 ;; opaque event IDs, so generate them entirely locally on Android.
@@ -45,6 +49,9 @@
 
 (defn import-text [s] (json/generate-string (parse-list s)))
 (defn check-presets []
+  (doseq [k (keys inventory)]
+    (assert (= k (lookup-title (:title (card k)))) k)
+    (assert (= k (:printing (compact (card k)))) k))
   (doseq [d (concat runners corps)]
     (parse-list (deck-text d)))
   true)
@@ -53,7 +60,7 @@
 ;; Resolve it once setup installs are complete on either seat.
 (defn next-refill [s]
   (let [id (get-in @s [:corp :identity])]
-    (when (and (:fill-hq id) (not (prompt-owner s)))
+    (when (and (not *legacy-setup*) (:fill-hq id) (not (prompt-owner s)))
       [:corp (activate id)])))
 
 (alter-var-root #'automatic
@@ -79,7 +86,19 @@
 (alter-var-root #'rival-prompt
   (fn [existing]
     (fn [s q]
-      (if (and (= "NEXT Design: Guarding the Net" (get-in @s [:corp :identity :title]))
+      (if (and (not *legacy-setup*) (= "NEXT Design: Guarding the Net" (get-in @s [:corp :identity :title]))
                (zero? (:turn @s)) (not= :mulligan (:prompt-type q)))
         (or (opening-defense s q) (existing s q))
         (existing s q)))))
+
+;; The generic practice menu offers all servers. Replicating Perfection
+;; restricts both human and bot Runners until a central run has been made.
+(alter-var-root #'menu
+  (fn [existing]
+    (fn [s p]
+      (let [ops (existing s p)]
+        (if (and (= "Jinteki: Replicating Perfection" (get-in @s [:corp :identity :title]))
+                 (some #(= "run" (:group %)) ops))
+          (let [allowed (set (map server-name (game.core.runs/get-runnable-zones s)))]
+            (filterv #(or (not= "run" (:group %)) (allowed (:text %))) ops))
+          ops)))))

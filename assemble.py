@@ -18,6 +18,7 @@ recovery = read('practice/recovery.clj')
 move = recovery[recovery.index('(defn make-move'):recovery.index('(defn events-for')]
 library=read('practice/library.clj')
 parser=library[library.index('(defn require-input'):library.index('(defn deck-info')]
+parser=parser.replace("Core or Creation and Control","Core, Genesis or Creation and Control").replace("Use 45–100 cards.", 'Use " (:minimum_deck_size ident) "–100 cards.')
 (out/'src/arena.clj').write_text('\n'.join([setup,play,game,
     '(defn deal-selected [cfg] (deal (:deck cfg) (:corp cfg) (:seed cfg)))',duel,move,parser,Path('offline.clj').read_text()]))
 
@@ -95,5 +96,19 @@ remix("corps",4,"Jinteki · False fronts","01067",
       "Build several remotes and bluff with Junebug. Save Nisei counters to stop a run after the Runner spends credits.",
       "01064:2 01103:3 01083:1 03014:2 01098:1",
       "01069:1 03009:2 01057:2 01071:2 01075:2")
+
+# Genesis. Keep previous positions stable for replay.
+remix("runners",3,"Andromeda · HQ pressure","02083",
+      "Start with nine cards. Install HQ Interface, run HQ, then use Emergency Shutdown to derez expensive ice.",
+      "01034:2 01049:2 01025:1","02043:3 02085:2")
+remix("runners",0,"Chaos Theory · Compact rig","02046",
+      "Use the 40-card minimum and extra memory. Install R&D Interface before running R&D to see more cards.",
+      "01021:3 01035:2 01037:2 01049:2","02107:2 02087:2")
+remix("corps",0,"HB · Stronger bioroids","02010",
+      "Defend your scoring remote with Eli. Bioroids gain one strength, so layers get expensive quickly.",
+      "01103:3 03007:2","02110:3 02051:2")
+remix("corps",4,"Jinteki · Central toll","02031",
+      "Protect every central. The Runner has to run one before attacking a remote. Keep credits for ambushes.",
+      "01107:2 01068:1","02032:2 02014:1")
 
 (out/'assets/input.json').write_text(json.dumps(lists,ensure_ascii=False))

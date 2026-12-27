@@ -6,9 +6,13 @@ Gameplay, the 18-chapter handbook, deck imports and card rules run offline. Use 
 
 ## Deck library
 
-Use **Deck builder** for 14 Runner and 16 Corp presets. Choose a list to inspect cards, use it, copy Jinteki text or build a copy. Custom lists can be renamed, edited, cloned and removed. Tap **+ New** to start with an identity, or **Import** to paste a list. Drafts are excluded from matchmaking until validated.
+Use **Deck builder** for 16 Runner and 18 Corp presets. Choose a list to inspect cards, use it, copy Jinteki text or build a copy. Custom lists can be renamed, edited, cloned and removed. Tap **+ New** to start with an identity, or **Import** to paste a list. Drafts are excluded from matchmaking until validated.
 
 The deck library uses a private SQLite database. Version 0.2 deck files migrate at startup. Deck edits create new immutable revisions so previously saved games keep their original card counts. Preset positions must remain append-only.
+
+## Card pool
+
+All 288 distinct cards from original Core, Creation and Control and the six Genesis packs are in the builder and handbook. Use the Genesis filter or search by pack name. Choose Card scans → All cards on Wi-Fi to cache the entire pool. The game uses current Jinteki rules text, including for later reprints. Custom combinations and bot handling of unusual prompts have limited testing.
 
 ## Build
 
@@ -32,4 +36,4 @@ adb -e shell am start -n fr.gyatt.heimdall.offline.debug/fr.gyatt.heimdall.Smoke
 adb -e logcat -s Heimdall
 ```
 
-This runs both seats against all sixteen Corp lists, replays the saved actions and checks turn and winner. Cases 0, 10, 12, 16, 24 and 27 continue to the end of the game. It does not touch the live SQLite database. The debug package has its own data directory. Tests also cover drafts, edits and recovery after removing a list.
+This runs both seats against all eighteen Corp lists, replays the saved actions and checks turn and winner. Cases 0, 10, 12, 16, 24, 27 and 32–35 continue to the end of the game. It does not touch the live SQLite database. The debug package has its own data directory. Tests also cover the v0.2 NEXT Design migration, Genesis printing IDs, drafts, edits and recovery after removing a list.

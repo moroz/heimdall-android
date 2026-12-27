@@ -39,7 +39,6 @@ import org.json.JSONObject
     val scope=rememberCoroutineScope()
     var side by rememberSaveable{mutableStateOf(if(asCorp)"corp" else "runner")}
     var mode by rememberSaveable{mutableStateOf("library")}
-    var previous by rememberSaveable{mutableStateOf("library")}
     var raw by rememberSaveable{mutableStateOf("")}
     var err by rememberSaveable{mutableStateOf("")}
     var saving by remember{mutableStateOf(false)}
@@ -49,6 +48,7 @@ import org.json.JSONObject
     var pending by rememberSaveable{mutableStateOf("")}
     var info by rememberSaveable{mutableStateOf("")}
     val libraryScroll=rememberLazyListState()
+    LaunchedEffect(search,side,mine){libraryScroll.scrollToItem(0)}
     fun navigate(page:String){err="";mode=page}
     fun back(){
         if(saving)return
@@ -60,7 +60,6 @@ import org.json.JSONObject
     }
     fun build(d:JSONObject){
         source=d.toString()
-        previous=mode
         navigate("build")
     }
     fun save(text:String,key:Int=-1,draft:Long=0){
@@ -68,12 +67,13 @@ import org.json.JSONObject
         saving=true;err=""
         scope.launch{
             try{done(Decks.add(app,text,key,draft))}
+            catch(t:kotlinx.coroutines.CancellationException){throw t}
             catch(t:Exception){err=t.message?:"Check deck text."}
             finally{saving=false}
         }
     }
     val runner=side=="runner"
-    val active=if(runner)Decks.runners[r] else Decks.corps[c]
+    val active=if(runner)Decks.runners.getOrNull(r) else Decks.corps.getOrNull(c)
     val tint=if(runner)mint else lilac
     Dialog(onDismissRequest={back()},properties=DialogProperties(usePlatformDefaultWidth=false)){
         Surface(color=ink,modifier=Modifier.fillMaxSize()){
@@ -94,7 +94,7 @@ import org.json.JSONObject
                         val decks=(Decks.drafts.filter{it.txt("side")==side}+all.sortedByDescending{it.getInt("key")>=Decks.custom})
                             .filter{(!mine||it.has("draft")||it.optInt("key")>=Decks.custom)&&
                                 (it.txt("name")+" "+Decks.titles[it.txt("identity")]).contains(search.trim(),true)}
-                        LaunchedEffect(search,side,mine){libraryScroll.scrollToItem(0)}
+
                         LazyColumn(Modifier.weight(1f),state=libraryScroll,verticalArrangement=gap,contentPadding=PaddingValues(bottom=16.dp)){
                             if(decks.isEmpty())item{Label("No matching decks. Tap + New to build one or Import to paste a list.")}
                             items(decks){d->
@@ -135,7 +135,7 @@ import org.json.JSONObject
                     "import"->{
                         Bar("Import a deck",::back)
                         Column(Modifier.verticalScroll(rememberScrollState()),gap){
-                            Label("Paste Jinteki text with one identity and quantities. Core + Creation and Control.")
+                            Label("Paste Jinteki text with one identity and quantities. Core, Genesis and Creation and Control.")
                             OutlinedTextField(raw,{raw=it.take(12001);err=""},Modifier.fillMaxWidth(),placeholder={Text(";; identity: Haas-Bioroid: Engineering the Future\n3 Hedge Fund\n3x Enigma")},minLines=4,maxLines=9)
                             if(err!="")Label(err,gold)
                             Tile(if(saving)"Checking…" else "Validate and use",Modifier.fillMaxWidth(),true){save(raw)}
@@ -186,7 +186,7 @@ import org.json.JSONObject
                         }
                     }
                     "build"->Builder(source,err,saving,::back,{info=it},{text,key,draft->save(text,key,draft)},
-                        {pending="drop"},pending=="leave",{pending=""},{navigate(previous)})
+                        {pending="drop"},pending=="leave",{pending=""},{search="";mine=false;navigate("library");scope.launch{libraryScroll.scrollToItem(0)}})
                 }
                 if(info!="") Guide(info){info=""}
                 if(pending=="remove"||pending=="drop"){
@@ -236,10 +236,10 @@ private val warning=Color(0xffff9a88)
     }
     val pool=Decks.pool.values.filter{it.allowed(id)||it.code in cards}
     val kinds=pool.map{it.type}.distinct().sorted()
-    val filters=listOf("All","In faction","Splash")+kinds+pool.map{it.label}.distinct().sorted()
+    val filters=listOf("All","Genesis","In faction","Splash")+kinds+pool.map{it.label}.distinct().sorted()+pool.map{it.set}.distinct()
     val entries=pool.filter{c->
         (!inDeck||c.code in cards)&&
-        (filter=="All"||filter==c.type||filter==c.label||filter=="In faction"&&c.faction==id.faction||
+        (filter=="All"||filter=="Genesis"&&c.genesis||filter==c.set||filter==c.type||filter==c.label||filter=="In faction"&&c.faction==id.faction||
             filter=="Splash"&&c.faction!=id.faction&&c.influence>0)&&
         (c.title+" "+c.keywords+" "+c.label+" "+c.set+" "+c.code).contains(query.trim(),true)
     }.sortedWith(compareBy<Entry>({it.allowed(id)},{it.title}))
@@ -251,7 +251,7 @@ private val warning=Color(0xffff9a88)
                 Text(if(busy)"Checking…" else "Save")
             }
         }
-        Row(Modifier.fillMaxWidth().clip(shape).background(surface).clickable{setup=true}.padding(11.dp,6.dp),
+        Row(Modifier.fillMaxWidth().clip(shape).background(surface).clickable(enabled=!busy){setup=true}.padding(11.dp,6.dp),
             verticalAlignment=Alignment.CenterVertically){
             Column(Modifier.weight(1f)){
                 Text(deck.txt("name").ifBlank{"Name your deck"},maxLines=1,overflow=TextOverflow.Ellipsis,color=Color.White)
@@ -311,9 +311,9 @@ private val warning=Color(0xffff9a88)
                             Label(listOf(c.label,c.type,fee).filter{it!=""}.joinToString(" · "),if(!allowed)warning else if(fee!="")gold else quiet,12)
                         }
                     }
-                    IconButton({update(c,n-1)},enabled=n>0){Label("−",if(n>0)Color.White else quiet.copy(.38f),24)}
+                    IconButton({update(c,n-1)},enabled=!busy&&n>0){Label("−",if(n>0)Color.White else quiet.copy(.38f),24)}
                     Label(n.toString(),if(n>0)color else quiet,17,true)
-                    IconButton({update(c,n+1)},enabled=allowed&&n<c.limit&&stats.size<100){
+                    IconButton({update(c,n+1)},enabled=!busy&&allowed&&n<c.limit&&stats.size<100){
                         Label("+",if(allowed&&n<c.limit&&stats.size<100)mint else quiet.copy(.35f),24)
                     }
                 }

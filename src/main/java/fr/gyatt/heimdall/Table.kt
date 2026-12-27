@@ -167,7 +167,13 @@ class Table:ComponentActivity(){
     }
 }
 @Composable fun Resume(s:Save,m:Match){
-    Column(Modifier.fillMaxWidth().background(surface,shape).clickable{m.play(s)}.padding(14.dp),Arrangement.spacedBy(4.dp)){
+    var ask by rememberSaveable(s.id){mutableStateOf(false)}
+    if(ask)AlertDialog(onDismissRequest={ask=false},
+        title={Text("Which NEXT Design setup did you use?")},
+        text={Text("This older save uses an imported deck. Version 0.2 required a manual HQ refill. Version 0.3 refilled automatically. Your choice is saved after a successful replay.")},
+        confirmButton={TextButton({ask=false;m.play(s.copy(rules=1))}){Text("0.3 · Automatic")}},
+        dismissButton={TextButton({ask=false;m.play(s.copy(rules=0))}){Text("0.2 · Manual")}})
+    Column(Modifier.fillMaxWidth().background(surface,shape).clickable{if(s.rules<0)ask=true else m.play(s)}.padding(14.dp),Arrangement.spacedBy(4.dp)){
         val seat=if(s.asCorp)"Corp" else "Runner"
         Label(if(s.winner.isEmpty())"Resume as $seat   ·   Turn ${s.turn}" else "${s.winner} won   ·   Turn ${s.turn}",if(s.asCorp)lilac else mint,16,true)
         Label(Decks.name(Decks.find(true,s.runner))+"  /  "+Decks.name(Decks.find(false,s.corp)))

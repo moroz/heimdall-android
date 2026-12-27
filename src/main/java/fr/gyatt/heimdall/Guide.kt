@@ -46,7 +46,7 @@ import org.json.JSONObject
                         }
                     }
                     LazyColumn(verticalArrangement=gap){
-                        item{Label(Decks.titles[code].orEmpty(),mint,22,true)}
+                        item{Label(Decks.titles[code].orEmpty(),mint,22,true);Label(Decks.pool[code]?.set.orEmpty())}
                         card?.let{c->
                             item{Label((listOf(c.txt("type"))+c.lines("subtypes")).joinToString(" · "),gold,16)}
                             item{Label(listOf("cost","strength","agendapoints").mapNotNull{if(c.txt(it)!="")it+" "+c.txt(it) else null}.joinToString("   "))}

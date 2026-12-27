@@ -171,7 +171,7 @@ Open Deck builder. Choose Runner or Corp and tap a list, then Copy text. Paste p
 ;; identity: Haas-Bioroid: Engineering the Future
 3 Hedge Fund
 3 Enigma
-This is only the start. Add the rest before validating. The importer supports original Core and Creation and Control. A card from a later expansion can cause an unknown-card error.
+This is only the start. Add the rest before validating. The importer supports original Core, all six Genesis packs and Creation and Control. A card from a later expansion can cause an unknown-card error.
 • Restrictions
 The identity is separate from deck size. Meet the minimum printed on it. Use cards for your own side and respect the per-title limit, normally three. A physical box may contain fewer copies than the deck limit. Count out-of-faction influence for every copy, subject to identity exceptions.
 Corp agendas must be in faction or neutral. A deck of 45–49 requires 20 or 21 agenda points. A deck of 50–54 requires 22 or 23. Every additional block of five adds two points to the requirement. Kit has ten influence, so a single expensive splash matters.
