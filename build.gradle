@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.application' version '9.4.1'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.20'
+}
+android {
+    namespace 'fr.gyatt.heimdall'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'fr.gyatt.heimdall.offline'
+        minSdk 34
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+    buildFeatures { compose true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packaging.resources.excludes += ['META-INF/**','**/*.clj','**/*.cljc','**/*.cljs','module-info.class']
+    packaging.resources.pickFirsts += ['**']
+    sourceSets.main.assets.srcDir 'build/runtime/assets'
+}
+dependencies {
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.compose.material3:material3:1.4.0'
+    implementation fileTree(dir:'build/runtime',include:'*.jar')
+}
