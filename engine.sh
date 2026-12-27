@@ -20,3 +20,4 @@ for lib in "$R"/headless/lib/*.jar; do
  case "$lib" in *postgresql*|*checker-qual*) continue;; esac
  cp "$lib" .
 done
+"$out/../../reflector.sh"

@@ -1,0 +1,18 @@
+# Heimdall for Android
+
+Offline Android 14+ solo table built for Pixel 10a. Choose Runner or Corp, pick a matchup and tap a card to read it or play it. Scroll the servers sideways to reach remotes. Tap Games to leave a table. The app saves the seed and actions in local SQLite after each decision. Keep the app installed to retain your games.
+
+The app has no network permission. It displays native text cards and rules. No Claude, accounts or multiplayer. It uses the same Jinteki implementation and scripted opponents as the desktop game. Bot strategy is limited and some card prompts may need Undo.
+
+## Build
+
+Use JDK 21, Gradle 9.8, Python 3 and the Android 36 SDK with build-tools 36.0.0. Set ANDROID_HOME and NETRUNNER_ROOT to your SDK and the [game checkout](https://github.com/moroz/netrunner/tree/aec6676f3d89c5359f0285a5862b87cde5a44f5c) respectively. Prepare the checkout using its docs/GAMEPLAY.md and headless jars task.
+
+```sh
+./engine.sh
+gradle assembleDebug
+```
+
+For a signed build use gradle assembleRelease then run ./sign.sh in a separate environment with the base64 PKCS12 and its password supplied by mise. Keep the signing environment out of Gradle and version control. Reuse the same signing identity for updates.
+
+The engine is AOT compiled before DEX conversion. Android uses opaque random event IDs and the Java 8 access path in Clojure's Reflector. The upstream Jinteki license ships in assets. Clojure is EPL 1.0, see https://clojure.org/community/license. Reflector.java with the Android compatibility change is included in the APK.
