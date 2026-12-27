@@ -36,4 +36,64 @@ lists["corps"].append({"name":"HB · Biotic Labor & Snare!","identity":"01054","
     "01092":1,"01111":3,"01063":2,"01090":2,"01113":3,"01064":2,"01062":3}})
 variant("corps",7,"Custom Biotics · Taxing ice","03002",**{"01070":0,"01090":3,"01064":3})
 variant("corps",0,"Cerebral Imaging · Wotan","03001",**{"03016":0,"01064":2})
+# Expansion 2. Append-only. Saved games use these array positions.
+def remix(side,index,name,identity,plan,remove,add):
+    deck=lists[side][index]["cards"].copy()
+    for delta,changes in [(-1,remove),(1,add)]:
+        for entry in changes.split():
+            code,qty=entry.split(":")
+            deck[code]=deck.get(code,0)+delta*int(qty)
+            assert 0<=deck[code]<=3, (name,code)
+    lists[side].append(dict(name=name,identity=identity,plan=plan,
+                            cards={k:v for k,v in deck.items() if v}))
+
+remix("runners",0,"The Professor · Toolbox","03029",
+      "Tutor one-off programs with Self-modifying Code. Use Datasucker to make Mimic and Yog.0 reach stronger ice.",
+      "01021:3 01035:2 01037:2 01046:1 01042:1 03048:1",
+      "01007:1 01008:1 01009:1 01010:1 01011:1 01012:1 01014:1 01027:1 01028:1 03047:1")
+remix("runners",0,"Kit · Cloak and Dagger","03028",
+      "Break the first ice with a decoder. Keep a stealth credit for Dagger when a sentry waits deeper in the server.",
+      "01046:1 01035:2 01049:2 03054:1 01021:1",
+      "03041:3 03042:2 01043:1 01007:1")
+remix("runners",0,"Kate · R&D lock","01033",
+      "Build counters on Medium, then play The Maker’s Eye to see multiple cards in a single breach.",
+      "01021:3 01035:2 01046:1 01037:2 01049:1",
+      "01010:2 01008:3 01011:2 01007:1 01043:1")
+remix("runners",3,"Gabriel · Siphon loop","01017",
+      "Run HQ early. Reuse Account Siphon with Same Old Thing, and clear tags before the Corp retaliates.",
+      "01010:1 01014:1 01025:1 01042:1 01034:2 01049:2",
+      "01018:1 01024:2 01030:1 01007:2 03054:1 01043:1")
+remix("runners",5,"Noise · Ice demolition","01001",
+      "Install Parasite and lower ice strength with Datasucker. Recur viruses and check Archives before the Corp purges.",
+      "01021:3 01003:2 01051:1 01004:1 01053:1",
+      "01007:2 01015:2 01008:1 03038:3")
+remix("runners",0,"Exile · Pawnshop","03030",
+      "Sell depleted resources to Aesop. Use Clone Chip and Scavenge to turn heap installs into extra draws.",
+      "01021:3 01035:2 01037:2 01049:2 01046:1",
+      "01047:2 03038:1 03034:2 01012:2 01011:1 01007:1 01053:1")
+remix("corps",0,"NEXT Design · Fortress","03003",
+      "Use the identity’s opening install to guard a central early. Layer barriers around the scoring remote.",
+      "01090:2 01103:3 03016:2 03015:1",
+      "03026:3 03027:2 01061:2 01064:1")
+remix("corps",4,"Jinteki · Neural barrage","01067",
+      "Combine cheap net damage with Neural EMP. Keep four credits available for Snare! whenever possible.",
+      "01064:2 01103:3 01083:1 03014:2 01098:1",
+      "01072:1 01075:3 01076:1 01069:1 01079:1 01078:1 01071:1")
+remix("corps",5,"NBN · Tag and bag","01080",
+      "Use tags from Breaking News or SEA Source to threaten Scorched Earth. Save enough money to finish the turn.",
+      "01059:2 01064:2 01103:3 01098:1 03014:1",
+      "01099:3 01088:3 01086:1 01082:1 01083:1")
+remix("corps",6,"Weyland · Big ice","01093",
+      "Score Hostile Takeover to fund rezzes and feed Archer. Use Priority Requisition to bring a large barrier online.",
+      "01086:2 01099:2 01112:2 01064:2 01083:2",
+      "01102:3 01101:2 01056:3 01104:1 01090:1")
+remix("corps",7,"HB · Brain damage","01054",
+      "Score Sentinel Defense Program first, then punish late runs with Viktor, Heimdall and Cerebral Overwriter.",
+      "01070:2 01098:3 01090:2 01059:3 01092:1 01064:2",
+      "03009:3 03019:3 03015:2 03016:2 03017:2 01063:1")
+remix("corps",4,"Jinteki · False fronts","01067",
+      "Build several remotes and bluff with Junebug. Save Nisei counters to stop a run after the Runner spends credits.",
+      "01064:2 01103:3 01083:1 03014:2 01098:1",
+      "01069:1 03009:2 01057:2 01071:2 01075:2")
+
 (out/'assets/input.json').write_text(json.dumps(lists,ensure_ascii=False))

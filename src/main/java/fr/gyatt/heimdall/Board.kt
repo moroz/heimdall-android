@@ -355,7 +355,7 @@ private fun Card.color()=when(txt("type")){
 
     }
     fun close(){modal=""}
-    if(modal=="Guide")Guide(::close)
+    if(modal=="Guide")Guide(close=::close)
     else if(modal!="")Sheet(when(modal){"Hand"->"Your hand";"Table"->"Piles & score";else->modal},::close){
         @Composable fun list(title:String,cards:List<Card>){
             if(cards.isEmpty())return

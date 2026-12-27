@@ -48,3 +48,38 @@
   (doseq [d (concat runners corps)]
     (parse-list (deck-text d)))
   true)
+
+;; NEXT Design's final refill normally requires a separate identity button.
+;; Resolve it once setup installs are complete on either seat.
+(defn next-refill [s]
+  (let [id (get-in @s [:corp :identity])]
+    (when (and (:fill-hq id) (not (prompt-owner s)))
+      [:corp (activate id)])))
+
+(alter-var-root #'automatic
+  (fn [existing] (fn [s] (or (next-refill s) (existing s)))))
+(alter-var-root #'settle-pair
+  (fn [existing]
+    (fn [s]
+      (when-let [[role [cmd args]] (next-refill s)]
+        (assert (main/handle-action s role cmd args)))
+      (existing s))))
+
+(defn opening-defense [s q]
+  (let [choices (questions s q :corp)
+        ice (filter #(= "select" (:cmd %)) choices)
+        servers (get-in @s [:corp :servers])
+        open (for [[k label] [[:rd "R&D"] [:hq "HQ"]]
+                   :when (empty? (get-in servers [k :ices]))] label)
+        dest (some (fn [label] (some #(when (= label (:text %)) %) choices))
+                   (concat open ["New remote"]))
+        op (or (first (sort-by #(get-in % [:args :card :cost] 0) ice)) dest (first choices))]
+    (when op [(:cmd op) (:args op)])))
+
+(alter-var-root #'rival-prompt
+  (fn [existing]
+    (fn [s q]
+      (if (and (= "NEXT Design: Guarding the Net" (get-in @s [:corp :identity :title]))
+               (zero? (:turn @s)) (not= :mulligan (:prompt-type q)))
+        (or (opening-defense s q) (existing s q))
+        (existing s q)))))

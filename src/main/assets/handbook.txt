@@ -158,8 +158,14 @@ Transaction money helps you threaten a tag and meat damage. A successful Runner 
 • More practice
 Try winning as both players with the same two lists. On the first attempt record which server stayed open. Reverse sides and defend that server. Shuffle matchup chooses a new pairing and a side. Opponents follow scripts and will not use every card as a person would.
 # Deckbuilding and importing
+• Create or adapt a list
+Open Deck builder and choose a side. Tap + New to start from an identity or open a preset and choose Build a copy. Tap Edit near the deck name to rename it or change identities. Changing identity preserves your list and flags cards that need removing.
+• Find cards
+Search names and subtypes or swipe along the filters. In faction matches the identity. Splash finds cards from other factions with an influence cost. In deck shows your current cards. Tap any title to read it. Use plus and minus to change quantities.
+• Check and save
+Tap the totals for a breakdown of influence, card types and any problems. Draft stores unfinished work. Save validates a complete deck and selects it for play. Mine filters the library to your decks and drafts. Edit your own list or use Clone to try a different version. Removing a list never changes a saved match.
 • Format
-Use Decks & import. Choose Runner or Corp to copy the currently selected list. Paste plain text into Import. A title line is optional. Include one identity followed by quantities and exact titles, one per line. Both 3 Hedge Fund and 3x Hedge Fund work. Parenthesized set names and standard section headings are accepted.
+Open Deck builder. Choose Runner or Corp and tap a list, then Copy text. Paste plain text into Import. A title line is optional. Include one identity followed by quantities and exact titles, one per line. Both 3 Hedge Fund and 3x Hedge Fund work. Parenthesized set names and standard section headings are accepted.
 • Example opening lines
 ;; title: My first HB
 ;; identity: Haas-Bioroid: Engineering the Future

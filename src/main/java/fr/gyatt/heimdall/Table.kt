@@ -107,10 +107,12 @@ class Table:ComponentActivity(){
 @Composable fun Lobby(m:Match,p:Prints){
     var library by rememberSaveable {mutableStateOf(false)}
     var corp by rememberSaveable {mutableStateOf(false)}
-    var r by rememberSaveable {mutableIntStateOf(0)}
-    var c by rememberSaveable {mutableIntStateOf(0)}
+    var rk by rememberSaveable {mutableIntStateOf(0)}
+    var ck by rememberSaveable {mutableIntStateOf(0)}
     var decks by rememberSaveable {mutableStateOf(false)}
     var guide by rememberSaveable {mutableStateOf(false)}
+    val r=Decks.runners.indexOfFirst{it.getInt("key")==rk}.coerceAtLeast(0)
+    val c=Decks.corps.indexOfFirst{it.getInt("key")==ck}.coerceAtLeast(0)
     val runners=Decks.runners.map(Decks::name)
     val corps=Decks.corps.map(Decks::name)
     val accent=if(corp)lilac else mint
@@ -128,15 +130,15 @@ class Table:ComponentActivity(){
             Label(if(p.running)"Progress  ›" else if(p.saved<p.codes.size)"Download  ↓" else "Ready  ✓",mint,15,true)
         }
         if(library)Sheet("Card scans",{library=false}){PrintSettings(p,r,c)}
-        if(decks)DeckManager(r,c){d->
+        if(decks)DeckManager(r,c,corp){d->
             decks=false
             if(d!=null){
-                if(d.txt("side")=="runner")r=Decks.runners.indexOf(d) else c=Decks.corps.indexOf(d)
+                if(d.txt("side")=="runner")rk=d.getInt("key") else ck=d.getInt("key")
             }
         }
         if(guide)Guide{guide=false}
         Row(horizontalArrangement=gap){
-            Tile("Decks & import",Modifier.weight(1f)){decks=true}
+            Tile("Deck builder",Modifier.weight(1f)){decks=true}
             Tile("How to play",Modifier.weight(1f)){guide=true}
         }
         if(m.saves.isNotEmpty()){
@@ -146,15 +148,15 @@ class Table:ComponentActivity(){
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment=Alignment.CenterVertically){
             Box(Modifier.weight(1f)){Label("Choose your side",Color.White,19,true)}
-            TextButton({r=runners.indices.random();c=corps.indices.random();corp=kotlin.random.Random.nextBoolean()}){Text("Shuffle matchup")}
+            TextButton({rk=Decks.runners.random().getInt("key");ck=Decks.corps.random().getInt("key");corp=kotlin.random.Random.nextBoolean()}){Text("Shuffle matchup")}
         }
         Row(horizontalArrangement=gap){
             Tile("Runner",Modifier.weight(1f),!corp){corp=false}
             Tile("Corp",Modifier.weight(1f),corp,lilac){corp=true}
         }
         Label(if(corp)"Protect servers and score agendas against the Runner bot." else "Break through ice and steal agendas from the Corp bot.")
-        Pick(if(corp)"Computer Runner" else "Your Runner",runners,r){r=it}
-        Pick(if(corp)"Your Corp" else "Computer Corp",corps,c){c=it}
+        Pick(if(corp)"Computer Runner" else "Your Runner",runners,r){rk=Decks.runners[it].getInt("key")}
+        Pick(if(corp)"Your Corp" else "Computer Corp",corps,c){ck=Decks.corps[it].getInt("key")}
         Tile(if(corp)"Play as Corp" else "Play as Runner",Modifier.fillMaxWidth(),true,accent){m.newGame(Decks.runners[r].getInt("key"),Decks.corps[c].getInt("key"),corp)}
         val other=m.saves.drop(if(m.saves.firstOrNull()?.winner=="")1 else 0)
         if(other.isNotEmpty()){

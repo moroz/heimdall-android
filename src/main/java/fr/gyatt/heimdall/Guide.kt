@@ -18,19 +18,19 @@ import clojure.java.api.Clojure
 import kotlinx.coroutines.*
 import org.json.JSONObject
 
-@Composable fun Guide(close:()->Unit){
+@Composable fun Guide(initialCode:String="",close:()->Unit){
     val app=LocalContext.current.applicationContext as Application
     val chapters=remember{app.assets.open("handbook.txt").bufferedReader().use{it.readText()}.trim().split("\n# ").map{it.removePrefix("# ")}}
     var query by rememberSaveable{mutableStateOf("")}
     var page by rememberSaveable{mutableIntStateOf(-1)}
-    var code by rememberSaveable{mutableStateOf("")}
+    var code by rememberSaveable{mutableStateOf(initialCode)}
     val index=rememberLazyListState()
-    fun back(){when{code!=""->code="";page>=0->page=-1;else->close()}}
+    fun back(){when{initialCode!=""->close();code!=""->code="";page>=0->page=-1;else->close()}}
     Dialog(onDismissRequest={back()},properties=DialogProperties(usePlatformDefaultWidth=false)){
         Surface(color=ink,modifier=Modifier.fillMaxSize()){
             Column(Modifier.safeDrawingPadding().padding(horizontal=16.dp)){
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                    TextButton({back()}){Text(if(page<0&&code=="")"‹ Back" else "‹ Contents")}
+                    TextButton({back()}){Text(if(initialCode!=""||page<0&&code=="")"‹ Back" else "‹ Contents")}
                     TextButton(close){Text("Close handbook")}
                 }
                 if(code!=""){
