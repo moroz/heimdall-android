@@ -23,7 +23,18 @@ Use JDK 21, Gradle 9.8, Python 3 and the Android 36 SDK with build-tools 36.0.0.
 gradle assembleDebug
 ```
 
-For a signed build use gradle assembleRelease then run ./sign.sh in a separate environment with the base64 PKCS12 and its password supplied by mise. Keep the signing environment out of Gradle and version control. Reuse the same signing identity for updates.
+For updates to the installed release, transfer your age private key securely to `~/.config/mise/private.txt` and restrict its permissions to your user. The encrypted signing configuration lives in `signing/mise.toml`. Keep the private key outside the checkout. Run Gradle from the repository root so it does not inherit the signing credentials.
+
+```sh
+gradle assembleRelease
+(
+  cd signing
+  mise trust
+  MISE_EXPERIMENTAL=1 MISE_AGE_KEY_FILE="$HOME/.config/mise/private.txt" mise exec -- ../sign.sh
+)
+```
+
+The verified signed APK is written to `build/Heimdall.apk`.
 
 The engine is AOT compiled before DEX conversion. Android uses opaque random event IDs and the Java 8 access path in Clojure's Reflector. The upstream Jinteki license ships in assets. Clojure is EPL 1.0, see https://clojure.org/community/license. Reflector.java with the Android compatibility change is included in the APK.
 
