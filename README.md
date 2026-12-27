@@ -2,7 +2,7 @@
 
 Offline Android 14+ solo table built for Pixel 10a. Choose Runner or Corp, pick a matchup and tap a card to read it or play it. Scroll the servers sideways to reach remotes. Tap Games to leave a table. The app saves the seed and actions in local SQLite after each decision. Keep the app installed to retain your games.
 
-The app has no network permission. It displays native text cards and rules. No Claude, accounts or multiplayer. It uses the same Jinteki implementation and scripted opponents as the desktop game. Bot strategy is limited and some card prompts may need Undo.
+Gameplay, the 18-chapter handbook, deck imports and card rules run offline. Use Card scans to opt into Wi-Fi-only downloads from the web app’s image service, or import a ZIP of your own scans. Scans are stored once per printing in private app storage. No Claude, accounts or multiplayer. It uses the same Jinteki implementation and scripted opponents as the desktop game. Bot strategy is limited and some card prompts may need Undo.
 
 ## Build
 
@@ -26,4 +26,4 @@ adb -e shell am start -n fr.gyatt.heimdall.offline/fr.gyatt.heimdall.Smoke
 adb -e logcat -s Heimdall
 ```
 
-This runs both seats against all seven Corp lists, replays the saved actions and checks turn and winner. Cases 0 and 7 continue to the end of the game. It does not touch the live SQLite database.
+This runs both seats against all ten Corp lists, replays the saved actions and checks turn and winner. Cases 0, 7, 10 and 17 continue to the end of the game. It does not touch the live SQLite database. It creates a test deck on the disposable emulator.

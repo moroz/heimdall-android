@@ -1,0 +1,184 @@
+# Start here · Your first game
+One player is a corporation hiding agendas in servers. The other is a Runner trying to steal them. Reach seven agenda points first. The Corp can also win by flatlining the Runner. The Runner wins if the Corp must draw from an empty R&D.
+• First match
+Choose Runner, Kit, and HB · Short agendas. You control the Runner. Next shows one computer action. Skip to me advances to your next decision. Keep accepts the opening five. Mulligan shuffles them back and draws five new cards once. The second hand is final.
+Both players start with five credits. The Corp goes first. While it plays, watch where it puts facedown cards and ice. If it leaves HQ open, you have a chance to see one card from its hand.
+• Try a run
+Tap Run under HQ. With no ice, continue to the server. If you see an agenda, steal it. You do not need a breaker to enter an open server. Access can still trigger a trap. Keep four cards in hand when facing Snare! and a Corp with four credits.
+• A realistic opening
+Suppose you have no breaker. Run open HQ on click one. Draw on click two. If you still have no useful play, take a credit on each remaining click. You have seen a Corp card, looked for a solution and gained two credits. Do not spend a click just to empty your hand.
+# Controls & symbols
+• Reading the table
+The gold symbol counts credits. The circular mint symbol counts clicks remaining. The segmented bar counts points. Tap an identity to read its effect. Turn 0 is setup. A numbered turn covers a Corp turn and a Runner turn.
+• Buttons and cards
+Tap a card picture or name to read it. Its bottom label tells you what you can do. Play and Install spend the indicated costs. Options opens a list when you have more than one destination. View only inspects the card.
+The top of a server opens its contents. Run starts a run. Choose selects a server when resolving an event or program. Select picks a target, or opens a choice if several cards qualify. Ice is listed from outside to inside.
+• Finding things
+Swipe sideways along the grip, installed cards or servers for more. View hand lists every card. Piles & score shows discard piles and agendas. Log shows recent events, newest first. Tap Help during play to read this manual without taking a game action.
+If a long decision fills the panel, scroll within it. Actions and Choices expand longer lists. If the computer has priority, use Next or Skip to me.
+• Saving and undo
+Games leaves the board. Every completed action saves locally. Resume reconstructs the position from the original deal and actions. Longer games can take longer. Undo reverses one recorded move, which can include several automatic effects. Use it for practice. It cannot restore information you have already seen.
+# Turn order & basic actions
+• Corp
+Resolve start-of-turn effects, draw one mandatory card, then normally spend three clicks. Each click buys one basic action or pays for a card ability. At zero clicks, end the turn, discard down to your maximum hand size and resolve end-of-turn effects.
+Corp actions include drawing one card, gaining one credit, installing a card, playing an operation, advancing a card, trashing a tagged Runner’s resource, or using a click ability. Spending all three clicks to purge removes virus counters. It does not automatically trash virus programs.
+• Runner
+Resolve start-of-turn effects, then normally spend four clicks. There is no mandatory draw. One click can draw, take a credit, play an event, install a card, make a run, remove a tag for two credits, or activate a click ability. Finish and discard down as the Corp does.
+• Timing
+A click pays for an action on your own turn. An ability without a click cost may be usable in a paid ability window on either turn. You still need the right timing, an eligible target and the resources. The app advances empty windows and presents supported decisions. It does not provide a manual pause at every timing window.
+# Zones & hidden information
+• Corporation
+HQ is the Corp’s hand. R&D is the draw deck. Archives is the discard pile. All three are central servers. They also have roots where upgrades can be installed. An installed upgrade in the root of HQ is separate from the cards in the Corp’s hand.
+A remote server has room for one agenda or asset plus upgrades. Installing a new agenda or asset there trashes the previous one. Ice protects a specific server. A remote can contain just ice. A remote with nothing left in or protecting it disappears.
+• Runner
+Your grip is your hand. Your stack is your draw deck. Your heap is your discard pile. Your rig holds programs, hardware and resources. The identities and each side’s score area are separate from these zones.
+• Information
+The Corp can see its own installed cards. A facedown card is not automatically an agenda. Advancement counters are public and some traps can be advanced. Expose reveals a card temporarily without accessing or rezzing it. It does not steal it or trigger an ordinary access effect.
+# Runner · Building a rig
+Events resolve once. Programs, hardware and resources usually stay in play. Pay one click plus the printed cost unless an effect changes this. A program also uses its memory cost, which is separate from its credit cost.
+• Memory
+You normally have four memory units. Installing a second large program can leave too little room for a breaker. Extra memory from a chip or console helps. You may trash installed programs when the rules permit to make room. Hosted cards follow their host’s text.
+• Breakers
+A fracter breaks barrier subroutines, a decoder breaks code gates and a killer breaks sentries. An AI breaker follows its own text. Some ice has several subtypes. Use a matching breaker with enough strength, then pay to break the subroutines you care about.
+• Finding the right card
+Self-modifying Code can trash itself and spend two credits to search the stack for a program. You must still pay that program’s install cost. If Gordian Blade costs four, keep six available before using Code. Clone Chip installs from the heap and also leaves you to pay the install cost.
+• Consoles and unique cards
+The console limit applies to installed consoles. Multiple copies can be in a legal deck. Unique cards have their own active-copy restriction. A recurring credit is limited by the source’s text. Crash Space’s recurring credits apply to removing tags, not ordinary purchases.
+# Corp · Installation and rezzing
+• Installing
+Take an install action, choose a card in HQ and pick its server. Agendas, assets and upgrades normally enter facedown. An operation is played, not installed. Ice is normally installed outside existing ice. Pay one credit per piece already protecting that server after any allowed trashing.
+The first ice normally costs zero to install. The second costs one. The third costs two. This cost has nothing to do with the printed rez cost. Engineering the Future refunds one credit after your first install each turn. You must be able to pay before receiving the refund.
+• Rezzing
+Pay the rez cost to turn a card faceup. Rezzing itself does not spend a click. Ice normally rezzes when the Runner approaches it. Pass if the card is too expensive or you prefer to keep it hidden. A Runner passes unrezzed ice without encountering its subroutines.
+Rezzed ice normally stays active between runs. Assets and upgrades have their own timing and can usually be rezzed during paid ability windows. Agendas are advanced and scored rather than rezzed.
+• First-turn example
+With Hedge Fund and two pieces of cheap ice, pay five to play Hedge Fund and take nine. Install ice protecting HQ, earning one from Engineering the Future. Install ice on R&D. You have used three clicks, have ten credits, and can afford to rez your defenses.
+# Agendas & scoring
+The first agenda number is the advancement requirement. The other number is points. A 3/2 needs three advancements to score and is worth two points.
+• Corp scoring
+Install an agenda in a remote. Each basic advancement costs one click and one credit. You may advance an agenda over multiple turns. Score once it meets the requirement during an eligible Corp scoring window. Scoring itself costs no click. Some effects change the requirement or prohibit scoring.
+A newly installed 3/2 normally needs four actions to install and advance three times. With only three clicks, you can install and advance twice now, but the Runner gets a turn before you can finish.
+• Stealing
+When the Runner accesses an agenda, steal it if able. Its advancement counters do not matter. If it has an additional steal cost, resolve that choice. A stolen agenda gives the Runner its points, but it does not trigger a normal when-scored ability.
+• Timing example
+Biotic Labor costs one click and four credits to gain two clicks. Starting with three clicks, you now have four. Install Accelerated Beta Test, then advance three times and score. This requires seven credits before any refunds. Engineering the Future can reduce that starting requirement to six if this is your first install and you receive the credit in time.
+# Making a run · Step by step
+• 1  Declare
+Pay the cost of a basic run or use a run effect. Pick the server. A run event includes the run, so you do not spend a second click to initiate it. A run normally starts at the outermost ice.
+• 2  Approach
+The Corp gets its chance to rez the approached ice. You cannot start a normal run and immediately jack out before the outermost ice. If the ice stays facedown you pass it. Otherwise you encounter it.
+• 3  Encounter
+Resolve encounter effects, then use eligible abilities and break subroutines. Merely having a breaker installed does nothing. Unbroken subroutines resolve in order. If one ends the run, you never reach later ice or access cards on this run.
+• 4  Movement
+Having passed the ice, you normally get a chance to jack out. If you continue you approach the next ice, or approach the server if you have passed them all. A card can override the normal opportunity to leave.
+• 5  Success and breach
+Resolve successful-run effects, then access the server’s cards unless another effect replaces that step. A successful run can find nothing. A run ending early normally gives no access and no successful-run reward.
+• 6  End
+Resolve end-of-run effects. Temporary strength and run credits expire according to their duration. A run ending does not end your turn if you still have clicks.
+# Breaking ice · Worked costs
+Strength is a threshold. You need to match or exceed ice strength when using a normal breaker to break a subroutine. Strength alone never cancels a subroutine.
+• Gordian Blade
+Base strength two. Spend one credit per additional strength for the rest of the run. Spend another credit per code gate subroutine you break. Against strength three with two subroutines, pay one to boost and two to break both.
+Against Enigma, which has strength two, pay two to prevent both effects. On your last click you may let the lose-a-click subroutine fire and spend one to break only end the run. Always read the order before resolving.
+• Tollbooth
+When you encounter it, pay three credits if able or the run ends. You cannot break that encounter effect as a subroutine. With unboosted Gordian Blade, pay three more for strength five and one for the end-the-run subroutine. Total seven. If the Blade is already at strength five this run, total four.
+• Bioroids
+Bioroid is an additional subtype. The ice may give the Runner a click ability. Ichi 1.0 lets you spend a click per subroutine. Run first click and you have three left. Spend two to protect your programs, then decide whether to risk the trace or spend your last click.
+• Passing safely
+Resolve unbroken applies everything still active. Read the arrows before tapping it. You need not break every subroutine if you are prepared for what happens.
+# Access · HQ, R&D, Archives and remotes
+• HQ
+A normal breach accesses one random card in the Corp’s hand and the relevant upgrades in the root. You do not choose which hand card. A later run might find the same card.
+• R&D
+A normal breach accesses the top card and relevant upgrades. Leave an untrashed, unstolen card where it was. Multiple accesses generally work down from the top. The Maker’s Eye adds two R&D accesses to a successful run. Traps can trigger separately on each card.
+• Archives
+A normal breach covers all cards in Archives plus its root. Turn facedown cards in the discard pile faceup as required. The engine can group uneventful accesses. Agendas can still be stolen. Snare! does not trigger in Archives. Inspect Archives to review cards already visible there.
+• Remotes
+Access the installed cards in the server. Ice protecting it is not part of this access. Assets and upgrades can usually be trashed by paying their trash cost. That is different from their rez cost. Trashing an economy asset early denies more future money than trashing it near the end of its life.
+# Damage, tags and flatlines
+• Count your cards
+Net and meat damage each trash that many random cards from the grip. Core damage, called brain damage on older printings, also permanently lowers maximum hand size by one per point. Your normal maximum is five. The limit is checked at discard, not every time you draw.
+If damage exceeds the cards available to lose, the Runner flatlines. Three damage with exactly three cards leaves you alive with an empty grip. One more point would win the game for the Corp. A negative maximum hand size is also fatal.
+• Prevention
+Use matching prevention when offered. Crash Space can be trashed to prevent up to three meat damage. It cannot protect against net damage. A resource spent or trashed for one purpose may no longer cover another.
+• Tags
+Normally remove one tag with one click and two credits. While tagged, the Corp can spend a click and two credits to trash a resource. Some operations also require a tag. Against Scorched Earth, remove the tag before passing the turn when possible.
+• Ambush arithmetic
+Outside Archives, Snare! can cost the Corp four credits to inflict three net damage and a tag. Begin with at least four cards for a one-card breach and reserve a click and two credits to remove the tag. Four cards will not cover two Snares. A run event leaves your grip before access.
+# Traces, link, bad publicity and viruses
+• Trace
+Start with the printed trace strength. The Corp adds one per credit spent. The Runner starts with link and can spend credits to add one each. The trace succeeds only if the Corp finishes higher. A tie protects the Runner.
+Example: trace three plus two Corp credits gives five. With one link, spend four to tie. Compare the price of beating the trace with the consequence of losing. A tag on the last click is especially dangerous.
+• Secret bids
+In a psi game both players secretly choose a permitted amount, usually zero to two credits. Both pay. Whether the bids match determines which effect happens. Read the actual prompt before choosing.
+• Bad publicity
+At the beginning of each run, the Runner receives temporary credits equal to Corp bad publicity. They can pay eligible costs during the run, including breaking ice. Unspent credits disappear when the run ends. You cannot spend them to install your initial rig before starting the run.
+• Viruses
+Virus programs often collect counters after a particular event. Read the condition. A Corp purge spends three clicks and clears virus counters across the table. Against Noise, watch Archives because installing a virus can put the top Corp card straight into the discard pile.
+# Kit against Howler and Heimdall
+Kit adds code gate to the first ice she encounters each turn for that run. It keeps its other subtypes. Passing unrezzed ice does not use Kit. An earlier encounter this turn does. An encounter with an existing code gate still uses the ability.
+• Best case
+Make the important run first. Howler rezzes as the first ice encountered. Its strength is zero. Kit makes it a code gate. Gordian Blade already meets the strength threshold. Pay one credit to break Howler’s only arrow. No bioroid is installed by that arrow.
+• If Howler fires
+The Corp can install and rez a bioroid from HQ or Archives directly inside Howler without paying those costs. Both happen as that subroutine resolves. You do not get to interrupt between installation and rez.
+After passing Howler, take the movement opportunity to jack out before encountering the new ice if it is unsafe. At run end the delayed effect trashes Howler and derezzes that bioroid. The installed bioroid remains. Rezzing Heimdall 2.0 normally costs eleven credits next time.
+• If you continue
+Heimdall 2.0 has strength seven. The first arrow deals core damage, the second deals core damage and ends the run, and the third ends it. Two clicks can break up to two arrows. To pass with clicks alone, choose the second and third and accept the first damage if safe. To stop both damage arrows, break one and two and let the last end the run.
+If Kit converted Heimdall itself, pay five to raise Gordian from two to seven, then three to break all three. If Howler already consumed Kit, Gordian needs another effect to break the barrier. A high strength number cannot replace the right subtype.
+• Two layers
+Tinkering gives one chosen installed ice all three ordinary breaker subtypes for the turn. Use it on the inner layer before running. Inside Job bypasses the first encountered ice, but that encounter still uses Kit. Do not count on Kit converting the next piece.
+# Kit against Biotic Labor and Snare!
+This HB matchup has no Howler. Its strongest threat is scoring from hand before you can contest a remote. Look at HQ and R&D early. Use multi-access while the Corp is short of credits. Attack SanSan City Grid if you can afford its trash cost.
+• Your first protected server
+Choose the run where Kit matters most. An outer Rototurret becomes a code gate. With Gordian Blade at strength two, pay two to break both arrows and protect your programs. If the first ice is Wall of Static, spend one to match strength three and one to break.
+• A suspicious remote
+A twice-advanced card could be Aggressive Secretary. If you have Infiltration, expose the root card. When you access the trap, the Corp can pay two credits to trash one program per advancement. Two counters can remove your decoder and economy together.
+• Preserve options
+After playing The Maker’s Eye, count the cards still in your hand. Consider the Corp’s available money after it rezzes ice. If Snare! would leave you tagged and helpless, postpone the run or draw first. Keep Clone Chip available to rebuild a trashed program.
+# Runner playbooks
+• Kit and Kate
+Kit rewards one well-chosen encounter per turn. Kate discounts the first hardware or program installation each turn. Spend that discount regularly. Install a useful breaker before committing to expensive extra hardware. The Toolbox is powerful when you can pay for it without giving up all pressure.
+• Gabriel
+The first successful HQ run on your turn earns two credits. If HQ is open, run it even without breakers. Dirty Laundry pays two up front and returns five at the end of a successful run. From five credits, pay two, gain two from Gabriel, then collect five to finish on ten before any other costs.
+• Noise
+Every virus install threatens the Corp deck. Run Archives before the Corp protects it. Ice destruction and strength reduction can make a central cheap enough to revisit. Purge costs the Corp a turn’s normal clicks, so be ready to exploit that lost tempo.
+• Exile
+Installing a program from your heap can draw a card. Clone Chip and Scavenge let you reuse useful programs. Check the heap before paying to search your stack. Be careful about sacrificing a breaker that you cannot afford to replace.
+• Basic economy
+Sure Gamble needs five to play and returns nine. Take it before you fall below five. Magnum Opus turns a click into two credits. Daily Casts costs three and pays gradually. A slow economy card is worth less if the Corp is about to win.
+# Corporation playbooks
+• Haas-Bioroid
+Force the Runner to spend clicks early. Put bioroids inside other ice, where Kit and Inside Job have less reach. Spread defenders across HQ and R&D before making a remote too expensive to rez. Watch the Runner’s money after their last run. That may be your scoring window.
+• Jinteki
+Every scored or stolen agenda can cost the Runner a card with Personal Evolution. Mix genuine scoring threats and traps. Keep money available for ambushes. As Runner, draw before risking multi-access and budget for damage from stealing a real agenda.
+• NBN
+Protect a scoring window with cheap ice and traces. Use agenda counters carefully. As Runner, keep enough credits to beat a decisive trace. Repeatedly paying to remove tags can crowd out the clicks you need for runs.
+• Weyland
+Transaction money helps you threaten a tag and meat damage. A successful Runner run can enable SEA Source. Do the arithmetic before attempting a trace. If you spend everything winning it, you might not be able to afford your finishing operation.
+• More practice
+Try winning as both players with the same two lists. On the first attempt record which server stayed open. Reverse sides and defend that server. Shuffle matchup chooses a new pairing and a side. Opponents follow scripts and will not use every card as a person would.
+# Deckbuilding and importing
+• Format
+Use Decks & import. Choose Runner or Corp to copy the currently selected list. Paste plain text into Import. A title line is optional. Include one identity followed by quantities and exact titles, one per line. Both 3 Hedge Fund and 3x Hedge Fund work. Parenthesized set names and standard section headings are accepted.
+• Example opening lines
+;; title: My first HB
+;; identity: Haas-Bioroid: Engineering the Future
+3 Hedge Fund
+3 Enigma
+This is only the start. Add the rest before validating. The importer supports original Core and Creation and Control. A card from a later expansion can cause an unknown-card error.
+• Restrictions
+The identity is separate from deck size. Meet the minimum printed on it. Use cards for your own side and respect the per-title limit, normally three. A physical box may contain fewer copies than the deck limit. Count out-of-faction influence for every copy, subject to identity exceptions.
+Corp agendas must be in faction or neutral. A deck of 45–49 requires 20 or 21 agenda points. A deck of 50–54 requires 22 or 23. Every additional block of five adds two points to the requirement. Kit has ten influence, so a single expensive splash matters.
+• Storage
+Imports stay on this phone. Each saved game refers to its selected decks. Download card scans again after adding new cards. Files already on the phone are skipped. The rules text and all game decisions work without images.
+# Timing, wording and troubleshooting
+• Read the precise cost
+A colon separates a paid ability’s cost from its effect. Pay everything before the colon. A trash symbol means trash that card for the effect. A recurring credit refills on the owner’s turn as its rules specify. It is not automatically added to the general credit pool.
+• Triggered abilities
+When and whenever indicate a trigger. Optional abilities use may. Resolve mandatory effects even when inconvenient. A replacement changes what would have happened. A prohibition overrides permission. Effects on the card can override the ordinary rule. Hosted counters are not credits in your pool.
+• Why is my card unavailable?
+Check clicks, current credits, the timing window, available targets, memory and any install restrictions. A redirection or bypass can change which piece of ice you encounter. When the game asks for a choice, ordinary turn actions wait until that choice is resolved.
+• Recovering
+If you chose the wrong target, use Undo. To revisit an earlier decision, undo the computer’s intervening steps too. If a custom list repeatedly gets stuck, try a preset. Engine prompts are automated in places, and the bots cannot plan every combination.
+• Scope
+This is an original guide to the offline table and the included classic card pool. It is not an official tournament rules document. The Jinteki engine can use updated wording. Core damage is the current name for brain damage. Use the card reference for the text used by this engine.

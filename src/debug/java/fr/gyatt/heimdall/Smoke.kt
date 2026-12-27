@@ -11,11 +11,17 @@ class Smoke:android.app.Activity(){
         Thread {
             try {
                 Rules.init(application)
-                for(i in 0..13){
-                    val s=Save(0,i%6,i%7,i>=7,10+i,JSONArray(),0,"")
+                Decks.load(application)
+                check(clojure.java.api.Clojure.`var`("arena","check-presets").invoke()==true)
+                val deck=Decks.runners[6]
+                val custom=kotlinx.coroutines.runBlocking { Decks.add(application,Decks.text(deck).replace("Kit · Toolbox","Test deck")) }
+                val id=custom.getInt("key")
+                check(Rules.start(Save(0,id,7,false,124,JSONArray(),0,"")).obj("me").obj("identity").txt("title").contains("Kit"))
+                for(i in 0..19){
+                    val s=Save(0,i%8,i%10,i>=10,10+i,JSONArray(),0,"")
                     var v=Rules.start(s)
                     var n=0
-                    val limit=if(i==0||i==7)65 else 3
+                    val limit=if(i==0||i==7||i==10||i==17)65 else 3
                     while(v.optInt("turn")<limit && v.txt("winner")==""){
                         check(n++<1500){"Stalled game $i"}
                         val ops=v.items("actions")

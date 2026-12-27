@@ -23,8 +23,6 @@ fun JSONObject.lines(k:String):List<String>{
     val a=optJSONArray(k)?:return emptyList()
     return List(a.length()){a.getString(it)}
 }
-val runners=listOf("Kit","Kate","Gabriel · Atman","Gabriel · Battering Ram","Gabriel · Corroder","Noise")
-val corps=listOf("HB · Short agendas","HB · Large agendas","HB · Short / 3 Howlers","HB · Large / 3 Howlers","Jinteki · Personal Evolution","NBN · Making News","Weyland · Building a Better World")
 data class Save(val id:Long,val runner:Int,val corp:Int,val asCorp:Boolean,val seed:Int,val moves:JSONArray,val turn:Int,val winner:String)
 class Archive(app:Application):SQLiteOpenHelper(app,"tables.db",null,1){
     override fun onCreate(db:SQLiteDatabase){
@@ -50,7 +48,7 @@ object Rules {
     private val begin by lazy { Clojure.`var`("arena","begin") }
     private val act by lazy { Clojure.`var`("arena","act") }
     private var ready=false
-    fun init(app:Application){
+    @Synchronized fun init(app:Application){
         if(ready)return
         for(name in listOf("inventory.tsv","input.json","data.edn")){
             app.assets.open(name).use { input -> File(app.filesDir,name).outputStream().use { input.copyTo(it) } }
@@ -61,7 +59,7 @@ object Rules {
         Clojure.`var`("clojure.core","require").invoke(Clojure.read("arena"))
         ready=true
     }
-    fun start(s:Save)=JSONObject(begin.invoke(s.asCorp,s.runner,s.corp,s.seed) as String)
+    fun start(s:Save)=JSONObject(begin.invoke(s.asCorp,Decks.arg(true,s.runner),Decks.arg(false,s.corp),s.seed) as String)
     fun act(id:Int)=JSONObject(act.invoke(id) as String)
     fun restore(s:Save):JSONObject {
         var view=start(s)
@@ -83,7 +81,7 @@ class Match(app:Application):AndroidViewModel(app) {
     var busy by mutableStateOf("")
     var error by mutableStateOf("")
     private val worker=Dispatchers.IO.limitedParallelism(1)
-    init { home() }
+    init { viewModelScope.launch { saves=withContext(worker){db.list()} } }
     private fun job(label:String,work:()->Unit){
         if(busy.isNotEmpty())return
         busy=label
